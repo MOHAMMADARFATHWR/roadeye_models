@@ -1,7 +1,7 @@
 import os
 from launch import LaunchDescription
-from launch_ros.actions import Node
-from ament_index_python.packages import get_package_share_directory
+from launch_ros.actions import Node  # type: ignore
+from ament_index_python.packages import get_package_share_directory  # type: ignore
 
 def generate_launch_description():
     return LaunchDescription([

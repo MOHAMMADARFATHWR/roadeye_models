@@ -1,6 +1,8 @@
 #ifndef ROADEYE_PERCEPTION__PERCEPTION_NODE_HPP_
 #define ROADEYE_PERCEPTION__PERCEPTION_NODE_HPP_
 
+#include <string>
+#include <memory>
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
 #include <cv_bridge/cv_bridge.hpp>

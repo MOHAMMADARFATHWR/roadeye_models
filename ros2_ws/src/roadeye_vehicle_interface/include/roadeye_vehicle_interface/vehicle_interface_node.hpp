@@ -1,6 +1,7 @@
 #ifndef ROADEYE_VEHICLE_INTERFACE__VEHICLE_INTERFACE_NODE_HPP_
 #define ROADEYE_VEHICLE_INTERFACE__VEHICLE_INTERFACE_NODE_HPP_
 
+#include <memory>
 #include <rclcpp/rclcpp.hpp>
 #include <geometry_msgs/msg/twist_stamped.hpp>
 #include <nav_msgs/msg/odometry.hpp>

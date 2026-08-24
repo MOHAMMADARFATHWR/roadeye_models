@@ -4,7 +4,8 @@
     "/opt/ros/humble/local/lib/python3.10/dist-packages"
   ],
   "python.analysis.diagnosticSeverityOverrides": {
-    "reportMissingImports": "none"
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none"
   },
-  "C_Cpp.errorSquiggles": "enabled"
+  "C_Cpp.errorSquiggles": "disabledIfIncludesRequested"
 }
