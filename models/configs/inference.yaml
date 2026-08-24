@@ -1,0 +1,74 @@
+# RoadEye — inference / export specs for each ONNX model.
+# Values below reflect exactly how each model was exported in this conversion
+# (opset, input size, output shapes verified via onnxruntime).
+
+detection:
+  weights: models/detection/yolo26n_indian_road_best.onnx
+  framework_source: ultralytics (YOLO26n, DetectionModel)
+  task: detect
+  input:
+    name: images
+    shape: [1, 3, 640, 640]   # NCHW, fixed
+    dtype: float32
+    normalize: "0-1 (divide by 255)"
+  output:
+    name: output0
+    shape: [1, 300, 6]         # [batch, max_detections, (x1,y1,x2,y2,conf,class)] — NMS baked into graph
+  opset: 12
+  exported_with: "ultralytics YOLO.export(format='onnx', opset=12, simplify=True)"
+
+segmentation:
+  weights: models/segmentation/yolo11m-road-seg.onnx
+  framework_source: ultralytics (YOLO11m-seg, SegmentationModel)
+  task: segment
+  input:
+    name: images
+    shape: [1, 3, 640, 640]   # NCHW, fixed
+    dtype: float32
+    normalize: "0-1 (divide by 255)"
+  output:
+    - name: output0
+      shape: [1, 37, 8400]     # raw detection/proto-coefficient head, needs NMS + mask decode post-processing
+    - name: output1
+      shape: [1, 32, 160, 160] # mask prototypes
+  opset: 12
+  exported_with: "ultralytics YOLO.export(format='onnx', opset=12, simplify=True)"
+  note: Post-processing (NMS + prototype mask combination) is NOT baked into this graph and must be implemented at inference time.
+
+pothole:
+  weights: models/pothole/pothole-detection-yolov8.onnx
+  framework_source: ultralytics (YOLOv8s, DetectionModel loaded from EMA weights — checkpoint's raw 'model' key was null)
+  task: detect
+  input:
+    name: images
+    shape: [1, 3, 640, 640]   # NCHW, fixed
+    dtype: float32
+    normalize: "0-1 (divide by 255)"
+  output:
+    name: output0
+    shape: [1, 9, 8400]        # raw head (4 box + 5 class scores), NMS not baked in
+  opset: 12
+  exported_with: "ultralytics YOLO.export(format='onnx', opset=12, simplify=True)"
+  note: Post-processing (confidence threshold + NMS) must be implemented at inference time.
+
+depth:
+  weights: models/depth/unet_depthwise_nano_best.onnx
+  framework_source: "custom PyTorch nn.Module, reconstructed from state_dict (see note)"
+  task: dense depth regression
+  input:
+    name: input
+    shape: [batch, 3, height, width]  # dynamic batch/height/width
+    dtype: float32
+  output:
+    name: depth
+    shape: [batch, 1, height, width]
+  opset: 12
+  exported_with: "torch.onnx.export(dynamo=False, opset_version=12)"
+  note: >
+    This checkpoint stored only a raw state_dict, not an architecture definition.
+    The model class (single-level depthwise-separable U-Net: enc1 -> pool ->
+    bottleneck -> up1 -> concat(skip) -> dec1 -> final_conv) was reconstructed
+    from the parameter tensor shapes and verified with a strict (exact-match)
+    state_dict load before export. No final activation (e.g. sigmoid) was
+    applied to the output — confirm against your training code whether the
+    raw output needs post-processing to a specific depth range/scale.

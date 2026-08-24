@@ -1,0 +1,80 @@
+# RoadEye — class definitions, extracted directly from each model's checkpoint metadata (model.names).
+# NOTE: names are reproduced exactly as trained, including apparent labeling
+# inconsistencies in the detection set (duplicate/near-duplicate labels,
+# inconsistent casing, and one corrupted class-44 string) — flagged below for
+# your awareness, not corrected, since correcting them would require retraining.
+
+detection:
+  model: yolo26n_indian_road_best
+  num_classes: 48
+  names:
+    0: Ambulance
+    1: Autorickshaw
+    2: Barricade
+    3: Bike
+    4: Board
+    5: Bridge
+    6: Building
+    7: Bus
+    8: Bus Stop
+    9: Bus stop            # NOTE: near-duplicate of class 8 ("Bus Stop"), different casing
+    10: Camel
+    11: Car
+    12: Cart
+    13: Cattle
+    14: Crane
+    15: Cycle
+    16: Digital Display
+    17: Dog
+    18: Electricity Pole
+    19: Flag
+    20: Footpath
+    21: Gate
+    22: Goat
+    23: Horse
+    24: Lamo Post           # NOTE: likely typo of "Lamp Post" (class 25)
+    25: Lamp Post
+    26: Manhole
+    27: MotorBike
+    28: Overbridge
+    29: Person
+    30: Petrol Pump
+    31: Rikshaw
+    32: Road Divider
+    33: Sign Board
+    34: Tempo
+    35: Tractor
+    36: Traffic POlice      # NOTE: near-duplicate of class 37, casing typo
+    37: Traffic Police
+    38: Traffic Sign Board
+    39: Traffic Signal
+    40: Tree
+    41: Truck
+    42: Tyre Works
+    43: Vegetation
+    44: "WWWW...WWWW"       # NOTE: corrupted/garbage label string (85x 'W') in the source checkpoint
+    45: Wall
+    46: Zebra Crossing
+    47: person              # NOTE: near-duplicate of class 29 ("Person"), lowercase
+
+segmentation:
+  model: yolo11m-road-seg
+  num_classes: 1
+  names:
+    0: road
+
+pothole:
+  model: pothole-detection-yolov8
+  num_classes: 5
+  names:
+    0: Longitudinal Crack
+    1: Transverse Crack
+    2: Alligator Crack
+    3: Pothole
+    4: Other
+
+depth:
+  model: unet_depthwise_nano_best
+  task: regression
+  output_channels: 1
+  note: Dense per-pixel depth map, no discrete classes.
