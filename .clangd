@@ -1,0 +1,9 @@
+CompileFlags:
+  Add:
+    - "-I/opt/ros/humble/include"
+    - "-I/usr/include/opencv4"
+    - "-std=c++17"
+
+Diagnostics:
+  Suppress:
+    - "pp_file_not_found"

@@ -7,6 +7,11 @@ echo "=========================================================="
 echo "      RoadEye Level-3 ADAS — Environment Setup"
 echo "=========================================================="
 
+# Setup ROS2 Repository GPG Key & Source
+sudo mkdir -p /usr/share/keyrings
+curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | sudo tee /usr/share/keyrings/ros-archive-keyring.gpg > /dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+
 sudo apt update
 sudo apt install -y \
     build-essential \
