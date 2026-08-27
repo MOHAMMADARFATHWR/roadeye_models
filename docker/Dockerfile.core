@@ -1,0 +1,30 @@
+FROM ros:humble-ros-base-jammy
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    python3-pip \
+    python3-opencv \
+    libopencv-dev \
+    curl \
+    git \
+    ros-humble-rosbridge-suite \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --no-cache-dir \
+    onnxruntime \
+    opencv-python \
+    numpy \
+    pyyaml \
+    websockets \
+    flask
+
+WORKDIR /workspace/RoadEye
+COPY . .
+
+RUN python3 scripts/download_models.py
+
+CMD ["bash", "scripts/run.sh"]

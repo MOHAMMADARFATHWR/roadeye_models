@@ -38,10 +38,12 @@ SensorBridgeNode::~SensorBridgeNode() {
 
 void SensorBridgeNode::initParameters() {
   this->declare_parameter("udp_port", 8888);
+  this->declare_parameter("udp_auth_token", "ROADEYE_AUTH_KEY_2026_x89f");
   this->declare_parameter("use_sim_fallback", true);
   this->declare_parameter("frame_id_base", "base_link");
 
   udp_port_ = this->get_parameter("udp_port").as_int();
+  udp_auth_token_ = this->get_parameter("udp_auth_token").as_string();
   use_sim_fallback_ = this->get_parameter("use_sim_fallback").as_bool();
   frame_id_base_ = this->get_parameter("frame_id_base").as_string();
 }
@@ -67,7 +69,7 @@ void SensorBridgeNode::stopUdpListener() {
 }
 
 void SensorBridgeNode::udpLoop() {
-  // Simple non-blocking UDP socket loop for raw JSON telemetry from ESP32
+  // Simple non-blocking UDP socket loop for raw JSON/CSV telemetry from ESP32
 #if defined(_WIN32)
   WSADATA wsaData;
   WSAStartup(MAKEWORD(2, 2), &wsaData);
@@ -114,8 +116,35 @@ void SensorBridgeNode::udpLoop() {
 }
 
 void SensorBridgeNode::parseAndPublishPacket(const std::string & payload) {
-  // Parse payload (CSV or JSON: speed,rpm,lat,lon,ax,ay,az,lidar)
-  std::stringstream ss(payload);
+  std::string clean_payload = payload;
+
+  // Validate Authentication Token Header if token parameter is non-empty
+  if (!udp_auth_token_.empty()) {
+    if (payload.rfind("#TOKEN:", 0) == 0) {
+      size_t end_token_pos = payload.find('#', 7);
+      if (end_token_pos != std::string::npos) {
+        std::string token_str = payload.substr(7, end_token_pos - 7);
+        if (token_str != udp_auth_token_) {
+          RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
+            "Security Alert: Rejected UDP packet with invalid authentication token.");
+          return;
+        }
+        clean_payload = payload.substr(end_token_pos + 1);
+      } else {
+        RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
+          "Security Alert: Rejected malformed UDP packet token header.");
+        return;
+      }
+    } else {
+      // Legacy unauthenticated UDP packet received while authentication is required
+      RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
+        "Security Warning: Received unauthenticated UDP packet. Dropping packet.");
+      return;
+    }
+  }
+
+  // Parse payload (CSV: speed,rpm,lat,lon,ax,ay,az,lidar)
+  std::stringstream ss(clean_payload);
   SensorPacket packet;
   std::string token;
   std::vector<std::string> tokens;
@@ -148,6 +177,8 @@ void SensorBridgeNode::parseAndPublishPacket(const std::string & payload) {
       telem.linear_acceleration.x = packet.accel_x;
       telem.linear_acceleration.y = packet.accel_y;
       telem.linear_acceleration.z = packet.accel_z;
+      telem.is_simulated = false;
+      telem.data_source = "real_udp";
       pub_telemetry_->publish(telem);
 
     } catch (...) {
@@ -177,6 +208,8 @@ void SensorBridgeNode::publishSimulatedData() {
   telem.linear_acceleration.x = 0.1f * std::cos(t);
   telem.linear_acceleration.y = 0.05f * std::sin(t);
   telem.linear_acceleration.z = 9.81f;
+  telem.is_simulated = true;
+  telem.data_source = "simulated_fallback";
   pub_telemetry_->publish(telem);
 
   // Simulated GPS fix
@@ -224,7 +257,9 @@ void SensorBridgeNode::publishSimulatedData() {
   health.lidar_hz = 20.0f;
   health.system_load_pct = 32.5f;
   health.temperature_c = 44.0f;
-  health.status_message = "All Sensor Hub Systems Operational";
+  health.status_message = "Simulated Fallback Active (Development Mode)";
+  health.is_simulated = true;
+  health.data_source = "simulated_fallback";
   pub_health_->publish(health);
 }
 

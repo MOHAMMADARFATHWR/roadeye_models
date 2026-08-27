@@ -22,12 +22,14 @@ void DecisionNode::initParameters() {
   this->declare_parameter("ldw_lane_offset_threshold_m", 0.55f);
   this->declare_parameter("drowsiness_eye_ratio_threshold", 0.40f);
   this->declare_parameter("speed_limit_kmh", 80.0f);
+  this->declare_parameter("allow_simulated_safety_actuation", false);
 
   fcw_ttc_threshold_sec_ = static_cast<float>(this->get_parameter("fcw_ttc_threshold_sec").as_double());
   aeb_rec_ttc_threshold_sec_ = static_cast<float>(this->get_parameter("aeb_rec_ttc_threshold_sec").as_double());
   ldw_lane_offset_threshold_m_ = static_cast<float>(this->get_parameter("ldw_lane_offset_threshold_m").as_double());
   drowsiness_eye_ratio_threshold_ = static_cast<float>(this->get_parameter("drowsiness_eye_ratio_threshold").as_double());
   speed_limit_kmh_ = static_cast<float>(this->get_parameter("speed_limit_kmh").as_double());
+  allow_simulated_safety_actuation_ = this->get_parameter("allow_simulated_safety_actuation").as_bool();
 }
 
 void DecisionNode::initSubscribersAndPublishers() {
@@ -67,13 +69,24 @@ void DecisionNode::evaluateRules() {
   alert.alert_type = roadeye_dashboard_msgs::msg::WarningAlert::ALERT_NONE;
   alert.severity = 1;
 
+  // Safety Provenance Check: Disarm AEB actuation on simulated streams
+  bool is_sim = latest_telem_.is_simulated;
+  bool active_actuation_allowed = (!is_sim || allow_simulated_safety_actuation_);
+
   // Rule 1: AEB Recommendation (Critical TTC < 1.2s)
   if (current_ttc_ > 0.0f && current_ttc_ <= aeb_rec_ttc_threshold_sec_) {
-    alert.alert_type = roadeye_dashboard_msgs::msg::WarningAlert::AEB_RECOMMENDATION;
-    alert.severity = 4; // CRITICAL
-    alert.message = "CRITICAL: EMERGENCY BRAKING RECOMMENDED!";
-    alert.audio_trigger = true;
-    alert.haptic_trigger = true;
+    if (active_actuation_allowed) {
+      alert.alert_type = roadeye_dashboard_msgs::msg::WarningAlert::AEB_RECOMMENDATION;
+      alert.severity = 4; // CRITICAL
+      alert.message = "CRITICAL: EMERGENCY BRAKING RECOMMENDED!";
+      alert.audio_trigger = true;
+      alert.haptic_trigger = true;
+    } else {
+      alert.alert_type = roadeye_dashboard_msgs::msg::WarningAlert::FCW;
+      alert.severity = 3; // HIGH
+      alert.message = "SIMULATED ADAPTIVE MODE: AEB ACTUATION DISARMED (FCW ADVISORY ONLY)";
+      alert.audio_trigger = true;
+    }
   }
   // Rule 2: Forward Collision Warning (FCW TTC < 2.5s)
   else if (current_ttc_ > 0.0f && current_ttc_ <= fcw_ttc_threshold_sec_) {

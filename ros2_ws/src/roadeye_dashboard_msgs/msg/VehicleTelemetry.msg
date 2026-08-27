@@ -18,3 +18,7 @@ float32 gps_speed_kmh
 float32 gps_heading_deg
 uint8 gps_satellites
 bool gps_valid
+
+bool is_simulated
+string data_source
+

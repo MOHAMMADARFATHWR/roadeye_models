@@ -1,14 +1,22 @@
-# RoadEye Vehicle Geometry & ADAS Thresholds Configuration
 vehicle:
-  length_m: 4.2
-  width_m: 1.8
-  height_m: 1.5
-  wheelbase_m: 2.6
-  max_deceleration_ms2: 8.5
+  wheelbase: 2.45
+  track_width: 1.48
+  mass_kg: 1050
+  max_steering_angle_deg: 35.0
+  front_overhang: 0.75
+  rear_overhang: 0.65
 
-adas_thresholds:
-  fcw_ttc_sec: 2.5
-  aeb_recommendation_ttc_sec: 1.2
-  ldw_center_offset_m: 0.55
-  drowsiness_eye_ratio: 0.40
-  speed_limit_kmh: 80.0
+sensor_mounts:
+  camera:
+    x_offset: 1.5
+    y_offset: 0.0
+    z_offset: 1.2
+  lidar:
+    x_offset: 1.8
+    y_offset: 0.0
+    z_offset: 0.4
+  imu:
+    x_offset: 0.5
+    y_offset: 0.0
+    z_offset: 0.3
+

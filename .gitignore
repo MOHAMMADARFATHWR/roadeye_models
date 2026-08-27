@@ -1,0 +1,17 @@
+# ROS 2 Build directories
+build/
+install/
+log/
+.colcon/
+
+# Firmware secrets
+firmware/**/sensor_hub_secrets.h
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store

@@ -9,3 +9,11 @@
   },
   "C_Cpp.errorSquiggles": "disabledIfIncludesRequested"
 }
+{
+  "clangd.arguments": [
+    "--compile-commands-dir=./ros2_ws",
+    "--background-index",
+    "--header-insertion=never"
+  ],
+  "C_Cpp.intelliSenseEngine": "disabled"
+}

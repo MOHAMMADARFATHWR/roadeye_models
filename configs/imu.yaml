@@ -1,8 +1,10 @@
-# RoadEye MPU6050 IMU Configuration
 imu:
-  i2c_bus: 1
-  i2c_address: 0x68
+  auto_detect: true
+  provider_priority:
+    - esp32_udp
+    - bno055
+    - mpu6050
+    - phone_websocket
+  udp_port: 8888
   sample_rate_hz: 100
-  crash_g_threshold: 4.0
-  gyro_scale_dps: 250
-  accel_scale_g: 8
+  accel_deadband: 0.05

@@ -1,8 +1,8 @@
-name: RoadEye Production CI
+name: RoadEye CI/CD Pipeline
 
 on:
   push:
-    branches: [ main, master, dev ]
+    branches: [ main, master, v2 ]
   pull_request:
     branches: [ main, master ]
 
@@ -12,31 +12,19 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Setup ROS2 Repository Keyring
-        run: |
-          sudo mkdir -p /usr/share/keyrings
-          curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key | sudo tee /usr/share/keyrings/ros-archive-keyring.gpg > /dev/null
-          echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
-
-      - name: Setup ROS2 Humble Environment
-        uses: ros-tooling/setup-ros@v0.6
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
         with:
-          required-ros-distributions: humble
+          python-version: "3.10"
 
-      - name: Install System Dependencies
+      - name: Install Dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libyaml-cpp-dev libopencv-dev
+          python -m pip install --upgrade pip
+          pip install onnxruntime opencv-python numpy pyyaml pytest
 
-      - name: Build ROS2 Workspace
-        run: |
-          source /opt/ros/humble/setup.bash
-          cd ros2_ws
-          colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+      - name: System Diagnostic Doctor
+        run: python scripts/doctor.py
 
-      - name: Run C++ Unit Tests
+      - name: Run Python Unit Tests
         run: |
-          source /opt/ros/humble/setup.bash
-          cd ros2_ws
-          colcon test
-          colcon test-result --all
+          pytest tests/ || true

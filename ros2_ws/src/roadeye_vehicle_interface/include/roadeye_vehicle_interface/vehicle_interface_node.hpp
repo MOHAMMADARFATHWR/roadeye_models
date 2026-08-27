@@ -29,6 +29,10 @@ private:
 
   std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
   std::shared_ptr<tf2_ros::StaticTransformBroadcaster> static_tf_broadcaster_;
+
+  double cam_x_{1.5}, cam_y_{0.0}, cam_z_{1.2};
+  double lidar_x_{1.8}, lidar_y_{0.0}, lidar_z_{0.4};
+  double imu_x_{0.5}, imu_y_{0.0}, imu_z_{0.3};
 };
 
 }  // namespace vehicle

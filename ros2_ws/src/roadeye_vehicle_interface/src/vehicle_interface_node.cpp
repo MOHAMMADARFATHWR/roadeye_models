@@ -15,6 +15,29 @@ VehicleInterfaceNode::VehicleInterfaceNode(const rclcpp::NodeOptions & options)
 }
 
 void VehicleInterfaceNode::initParameters() {
+  this->declare_parameter("camera_x_offset", 1.5);
+  this->declare_parameter("camera_y_offset", 0.0);
+  this->declare_parameter("camera_z_offset", 1.2);
+
+  this->declare_parameter("lidar_x_offset", 1.8);
+  this->declare_parameter("lidar_y_offset", 0.0);
+  this->declare_parameter("lidar_z_offset", 0.4);
+
+  this->declare_parameter("imu_x_offset", 0.5);
+  this->declare_parameter("imu_y_offset", 0.0);
+  this->declare_parameter("imu_z_offset", 0.3);
+
+  cam_x_ = this->get_parameter("camera_x_offset").as_double();
+  cam_y_ = this->get_parameter("camera_y_offset").as_double();
+  cam_z_ = this->get_parameter("camera_z_offset").as_double();
+
+  lidar_x_ = this->get_parameter("lidar_x_offset").as_double();
+  lidar_y_ = this->get_parameter("lidar_y_offset").as_double();
+  lidar_z_ = this->get_parameter("lidar_z_offset").as_double();
+
+  imu_x_ = this->get_parameter("imu_x_offset").as_double();
+  imu_y_ = this->get_parameter("imu_y_offset").as_double();
+  imu_z_ = this->get_parameter("imu_z_offset").as_double();
 }
 
 void VehicleInterfaceNode::initBroadcastersAndPublishers() {
@@ -41,9 +64,9 @@ void VehicleInterfaceNode::publishStaticTransforms() {
   tf_cam.header.stamp = now;
   tf_cam.header.frame_id = "base_link";
   tf_cam.child_frame_id = "camera_link";
-  tf_cam.transform.translation.x = 1.5; // 1.5m in front of rear axle
-  tf_cam.transform.translation.y = 0.0;
-  tf_cam.transform.translation.z = 1.2; // 1.2m height
+  tf_cam.transform.translation.x = cam_x_;
+  tf_cam.transform.translation.y = cam_y_;
+  tf_cam.transform.translation.z = cam_z_;
   tf_cam.transform.rotation.w = 1.0;
   transforms.push_back(tf_cam);
 
@@ -52,9 +75,9 @@ void VehicleInterfaceNode::publishStaticTransforms() {
   tf_lidar.header.stamp = now;
   tf_lidar.header.frame_id = "base_link";
   tf_lidar.child_frame_id = "lidar_link";
-  tf_lidar.transform.translation.x = 1.8; // Front bumper
-  tf_lidar.transform.translation.y = 0.0;
-  tf_lidar.transform.translation.z = 0.4; // Low bumper height
+  tf_lidar.transform.translation.x = lidar_x_;
+  tf_lidar.transform.translation.y = lidar_y_;
+  tf_lidar.transform.translation.z = lidar_z_;
   tf_lidar.transform.rotation.w = 1.0;
   transforms.push_back(tf_lidar);
 
@@ -63,9 +86,9 @@ void VehicleInterfaceNode::publishStaticTransforms() {
   tf_imu.header.stamp = now;
   tf_imu.header.frame_id = "base_link";
   tf_imu.child_frame_id = "imu_link";
-  tf_imu.transform.translation.x = 0.5;
-  tf_imu.transform.translation.y = 0.0;
-  tf_imu.transform.translation.z = 0.3;
+  tf_imu.transform.translation.x = imu_x_;
+  tf_imu.transform.translation.y = imu_y_;
+  tf_imu.transform.translation.z = imu_z_;
   tf_imu.transform.rotation.w = 1.0;
   transforms.push_back(tf_imu);
 
