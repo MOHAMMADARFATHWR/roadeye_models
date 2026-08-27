@@ -46,7 +46,9 @@ private:
   void parseAndPublishPacket(const std::string & payload);
 
   int udp_port_{8888};
+  std::string udp_auth_token_{"ROADEYE_AUTH_KEY_2026_x89f"};
   std::string frame_id_base_{"base_link"};
+
   std::string frame_id_gps_{"gps_link"};
   std::string frame_id_imu_{"imu_link"};
   std::string frame_id_lidar_{"lidar_link"};

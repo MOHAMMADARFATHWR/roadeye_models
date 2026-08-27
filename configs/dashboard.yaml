@@ -1,7 +1,7 @@
-# RoadEye Dashboard Configuration
 dashboard:
+  enabled: true
   port: 3000
-  websocket_port: 9090
-  update_frequency_hz: 10
-  map_provider: "OpenStreetMap"
-  emergency_phone_number: "+919876543210"
+  rosbridge_port: 9090
+  websocket_port: 8080
+  webrtc_enabled: true
+  theme: "dark"

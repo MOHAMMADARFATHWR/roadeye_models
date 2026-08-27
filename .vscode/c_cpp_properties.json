@@ -1,0 +1,25 @@
+{
+  "configurations": [
+    {
+      "name": "Linux",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/opt/ros/humble/include/**",
+        "${workspaceFolder}/ros2_ws/install/**/include/**"
+      ],
+      "cStandard": "c11",
+      "cppStandard": "c++17"
+    },
+    {
+      "name": "Win32",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/ros2_ws/src/**/include",
+        "${workspaceFolder}/ros2_ws/install/**/include"
+      ],
+      "cStandard": "c11",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}

@@ -1,39 +1,39 @@
-# RoadEye — System Architecture & Modular Design
+# RoadEye v2 — Universal System Architecture & Modular Design
 
-## Modular Layered Architecture
-
-RoadEye is structured into 7 isolated execution layers:
+RoadEye v2 is structured into a production-grade, 7-layer modular architecture matching **Autoware** standards and portable across Linux, Windows, macOS, Raspberry Pi 5, and NVIDIA Jetson.
 
 ```mermaid
 graph TB
-    subgraph Layer1["Layer 1 — Sensor Hub Firmware"]
-        ESP1["ESP32 DevKit V1 (OBD, IMU, GPS, LiDAR)"]
-        ESP2["ESP32-CAM (MJPEG Stream)"]
+    subgraph Layer1["Layer 1 — Hardware Abstraction Layer (HAL)"]
+        HAL_Cam["Camera Plugins (ESP32-CAM, USB, RealSense, WebRTC)"]
+        HAL_IMU["IMU Plugins (MPU6050, BNO055, ESP32, Phone)"]
+        HAL_GPS["GPS Plugins (u-blox NEO-M8N, Android)"]
+        HAL_OBD["OBD/CAN Plugins (ELM327, SocketCAN, TWAI)"]
     end
 
-    subgraph Layer2["Layer 2 — Sensor Bridge"]
-        Bridge["roadeye_sensor_bridge (C++17)"]
+    subgraph Layer2["Layer 2 — Sensor Bridge Node"]
+        Bridge["roadeye_sensor_bridge (C++17 Auto-Detection)"]
     end
 
-    subgraph Layer3["Layer 3 — Perception"]
-        Vision["roadeye_perception (ONNX Runtime C++)"]
+    subgraph Layer3["Layer 3 — ONNX Perception Engine"]
+        Perception["roadeye_perception (CUDA/TensorRT/OpenVINO/CoreML/CPU)"]
     end
 
-    subgraph Layer4["Layer 4 — Sensor Fusion"]
-        Fusion["roadeye_sensor_fusion (EKF)"]
+    subgraph Layer4["Layer 4 — Spatial EKF Fusion"]
+        Fusion["roadeye_sensor_fusion (Multi-Sensor EKF)"]
     end
 
-    subgraph Layer5["Layer 5 — Localization Interop"]
-        Vehicle["roadeye_vehicle_interface (Autoware Msg Bridge)"]
+    subgraph Layer5["Layer 5 — Autoware Interop"]
+        Vehicle["roadeye_vehicle_interface (Vehicle Kinematics)"]
     end
 
-    subgraph Layer6["Layer 6 — Decision Engine"]
-        Decision["roadeye_decision_node"]
-        Emergency["roadeye_emergency (SIM800L Crash SOS)"]
+    subgraph Layer6["Layer 6 — ADAS Decision Graph & Safety"]
+        Decision["roadeye_decision_node (FCW, LDW, LKA, AEB, Potholes)"]
+        Emergency["roadeye_emergency (SOS Crash Dispatcher)"]
     end
 
-    subgraph Layer7["Layer 7 — Telemetry & Dashboard"]
-        Dashboard["React + Vite + Leaflet Web Dashboard"]
+    subgraph Layer7["Layer 7 — Production Web Dashboard"]
+        Dashboard["React 18 + Vite + WebRTC Dashboard"]
     end
 
     Layer1 --> Layer2
@@ -45,7 +45,8 @@ graph TB
     Layer6 --> Layer7
 ```
 
-## C++17 Principles
-- **RAII & Smart Pointers**: `std::unique_ptr` and `std::shared_ptr` throughout.
-- **Thread Safety**: Non-blocking UDP streams and mutex-guarded state locks.
-- **Zero Raw Pointers**: Full adherence to modern C++ memory management standards.
+## Key Architectural Principles
+- **Hardware Abstraction Layer (HAL)**: Decouples physical camera and sensor drivers via unified C++ interfaces (`CameraInterface`, `IMUInterface`, `GPSInterface`, `OBDInterface`) with auto-detection fallback.
+- **Dynamic ONNX Provider Chain**: Dynamic fallback across `CUDA` $\rightarrow$ `TensorRT` $\rightarrow$ `OpenVINO` $\rightarrow$ `ROCm` $\rightarrow$ `CoreML` $\rightarrow$ `CPU`.
+- **Pothole Severity Engine**: Integrates 2D YOLOv11 segmentation mask with MiDaS monocular depth estimation ($\text{Severity} = \text{Area} \times \text{Depth} \times \text{SpeedWeight}$).
+- **Cross-Platform Compatibility**: Out-of-the-box support for Windows 11 PowerShell, Ubuntu 22.04 ROS2 Humble, macOS, and multi-arch Docker containers.

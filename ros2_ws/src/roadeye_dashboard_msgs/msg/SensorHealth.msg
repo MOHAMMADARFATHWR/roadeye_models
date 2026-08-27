@@ -13,3 +13,6 @@ float32 lidar_hz
 float32 system_load_pct
 float32 temperature_c
 string status_message
+bool is_simulated
+string data_source
+

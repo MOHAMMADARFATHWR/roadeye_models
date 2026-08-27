@@ -81,10 +81,10 @@ void loop() {
     }
   }
 
-  // Format CSV packet: speed,rpm,lat,lon,ax,ay,az,lidar
-  char packet[256];
-  snprintf(packet, sizeof(packet), "%.2f,%.2f,%.6f,%.6f,%.2f,%.2f,%.2f,%.2f",
-           data.speed_kmh, data.rpm, data.lat, data.lon,
+  // Format CSV packet with Auth Token header: #TOKEN:UDP_AUTH_TOKEN#speed,rpm,lat,lon,ax,ay,az,lidar
+  char packet[384];
+  snprintf(packet, sizeof(packet), "#TOKEN:%s#%.2f,%.2f,%.6f,%.6f,%.2f,%.2f,%.2f,%.2f",
+           UDP_AUTH_TOKEN, data.speed_kmh, data.rpm, data.lat, data.lon,
            data.ax, data.ay, data.az, data.lidar_m);
 
   // Transmit over UDP to RPi 5

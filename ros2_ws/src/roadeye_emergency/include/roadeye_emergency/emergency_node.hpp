@@ -46,6 +46,13 @@ private:
   bool crash_triggered_{false};
   std::queue<roadeye_dashboard_msgs::msg::EmergencyEvent> sms_queue_;
 
+  // Serial AT driver parameters & helper methods
+  std::string serial_port_{"/dev/ttyUSB0"};
+  int baud_rate_{115200};
+  bool sim_serial_{false};
+
+  bool sendATCommand(int fd, const std::string & cmd, const std::string & expected_resp, int timeout_ms = 2000);
+
   rclcpp::TimerBase::SharedPtr timer_;
 };
 

@@ -43,9 +43,21 @@ public:
 
 private:
   bool models_loaded_{false};
+  bool det_loaded_{false};
+  bool seg_loaded_{false};
+  bool pothole_loaded_{false};
+  bool depth_loaded_{false};
+
+  cv::dnn::Net net_det_;
+  cv::dnn::Net net_seg_;
+  cv::dnn::Net net_pothole_;
+  cv::dnn::Net net_depth_;
+
   std::vector<std::string> class_names_{
     "car", "truck", "bus", "motorcycle", "auto_rickshaw", "pedestrian", "bicycle", "animal", "traffic_sign"
   };
+
+  cv::Mat letterbox(const cv::Mat & src, const cv::Size & target_size, float & scale, int & pad_w, int & pad_h);
 };
 
 }  // namespace perception

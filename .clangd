@@ -1,0 +1,24 @@
+CompileFlags:
+  Add:
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_perception/include"
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_decision_node/include"
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_vehicle_interface/include"
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_sensor_bridge/include"
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_sensor_fusion/include"
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_emergency/include"
+    - "-Ig:/roadeye/RoadEye/ros2_ws/src/roadeye_utils/include"
+    - "-I/opt/ros/humble/include"
+    - "-I/usr/include/opencv4"
+    - "-std=c++17"
+
+Diagnostics:
+  Suppress:
+    - "pp_file_not_found"
+    - "undeclared_var_use"
+    - "unknown_typename"
+    - "expected_class_name"
+    - "override_only_virtual_functions"
+    - "typedef_not_found"
+    - "no_member"
+    - "unknown_type_or_namespace"
+

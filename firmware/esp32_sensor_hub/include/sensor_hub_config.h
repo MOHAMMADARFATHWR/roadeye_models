@@ -1,11 +1,12 @@
 #ifndef SENSOR_HUB_CONFIG_H
 #define SENSOR_HUB_CONFIG_H
 
-// WiFi Configuration
-#define WIFI_SSID "RoadEye_AP"
-#define WIFI_PASS "roadeye2026"
+#include "sensor_hub_secrets.h"
+
+// Network Configuration
 #define RPI5_UDP_IP "192.168.4.1"
 #define RPI5_UDP_PORT 8888
+
 
 // Hardware Pinouts (ESP32 DevKit V1)
 #define PIN_OBD_RX 16

@@ -1,25 +1,41 @@
-# RoadEye — Deployment Guide (RPi 5 & Jetson Orin)
+# RoadEye v2 — Universal Deployment Guide
 
-## Raspberry Pi 5 System Setup
+RoadEye v2 runs seamlessly across desktop PCs, laptops, and edge hardware using cross-platform installers or Docker containers.
 
-1. Flash **Ubuntu 24.04 LTS (64-bit)** to NVMe SSD or high-speed microSD.
-2. Install ROS2 Humble Desktop:
-   ```bash
-   sudo apt update && sudo apt install -y ros-humble-desktop
-   ```
-3. Clone and build RoadEye workspace:
-   ```bash
-   git clone https://github.com/MOHAMMADARFATHWR/roadeye_models.git RoadEye
-   cd RoadEye
-   ./scripts/setup.sh
-   ./scripts/build_ros2.sh
-   ```
+## Target Platform Installation
 
----
-
-## Jetson Orin Nano Acceleration (Optional)
-
-To enable TensorRT acceleration for ONNX models:
+### 1. Ubuntu 22.04 LTS (Primary ROS2 Execution)
 ```bash
-trtexec --onnx=models/detection/yolo26n_indian_road_best.onnx --saveEngine=models/detection/yolo26n_indian_road_best.engine --fp16
+git clone https://github.com/MOHAMMADARFATHWR/roadeye_models.git RoadEye
+cd RoadEye
+./scripts/install_linux.sh
+./scripts/build.sh
+./scripts/run.sh
 ```
+
+### 2. Windows 11 (PowerShell / Native Execution)
+```powershell
+git clone https://github.com/MOHAMMADARFATHWR/roadeye_models.git RoadEye
+cd RoadEye
+.\scripts\install_windows.ps1
+.\scripts\build.ps1
+.\scripts\run.ps1
+```
+
+### 3. macOS (Apple Silicon M1/M2/M3 & Intel)
+```bash
+git clone https://github.com/MOHAMMADARFATHWR/roadeye_models.git RoadEye
+cd RoadEye
+./scripts/install_mac.sh
+./scripts/build.sh
+./scripts/run.sh
+```
+
+### 4. Docker Container Setup (All Platforms)
+```bash
+docker-compose -f docker/docker-compose.yml up --build
+```
+
+### 5. Raspberry Pi 5 & NVIDIA Jetson Orin Nano
+- **Raspberry Pi 5**: Runs ARM64 ONNX CPU / OpenCV acceleration (12-15 FPS target).
+- **Jetson Orin Nano**: Automatically selects **TensorRT + CUDA** ONNX provider for 30+ FPS real-time perception.

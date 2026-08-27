@@ -6,8 +6,11 @@
 #define CAMERA_MODEL_AI_THINKER
 #include "camera_pins.h"
 
-const char* ssid = "RoadEye_AP";
-const char* password = "roadeye2026";
+#include "sensor_hub_secrets.h"
+
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASS;
+
 
 httpd_handle_t stream_httpd = NULL;
 

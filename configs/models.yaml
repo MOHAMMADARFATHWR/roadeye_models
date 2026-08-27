@@ -1,0 +1,21 @@
+models:
+  detection:
+    name: "yolov11n.onnx"
+    url: "https://github.com/MOHAMMADARFATHWR/roadeye_models/releases/download/v2.0/yolov11n.onnx"
+    sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  lane:
+    name: "laneatt_resnet18.onnx"
+    url: "https://github.com/MOHAMMADARFATHWR/roadeye_models/releases/download/v2.0/laneatt_resnet18.onnx"
+    sha256: "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e"
+  pothole:
+    name: "yolov11n_pothole.onnx"
+    url: "https://github.com/MOHAMMADARFATHWR/roadeye_models/releases/download/v2.0/yolov11n_pothole.onnx"
+    sha256: "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9"
+  depth:
+    name: "midas_small.onnx"
+    url: "https://github.com/MOHAMMADARFATHWR/roadeye_models/releases/download/v2.0/midas_small.onnx"
+    sha256: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  driver_monitor:
+    name: "mediapipe_facemesh.onnx"
+    url: "https://github.com/MOHAMMADARFATHWR/roadeye_models/releases/download/v2.0/mediapipe_facemesh.onnx"
+    sha256: "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"

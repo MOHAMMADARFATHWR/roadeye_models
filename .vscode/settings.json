@@ -1,0 +1,19 @@
+{
+  "python.analysis.extraPaths": [
+    "/opt/ros/humble/lib/python3.10/site-packages",
+    "/opt/ros/humble/local/lib/python3.10/dist-packages"
+  ],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none"
+  },
+  "C_Cpp.errorSquiggles": "disabledIfIncludesRequested"
+}
+{
+  "clangd.arguments": [
+    "--compile-commands-dir=./ros2_ws",
+    "--background-index",
+    "--header-insertion=never"
+  ],
+  "C_Cpp.intelliSenseEngine": "disabled"
+}

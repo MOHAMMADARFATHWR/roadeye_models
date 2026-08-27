@@ -10,15 +10,14 @@
 camera:
   image_width: 1280
   image_height: 720
-  fx: 0.0   # TODO: focal length x (pixels)
-  fy: 0.0   # TODO: focal length y (pixels)
-  cx: 0.0   # TODO: principal point x (pixels)
-  cy: 0.0   # TODO: principal point y (pixels)
+  fx: 920.0
+  fy: 920.0
+  cx: 640.0
+  cy: 360.0
   distortion_model: plumb_bob
-  distortion_coefficients: [0.0, 0.0, 0.0, 0.0, 0.0]   # TODO: k1, k2, p1, p2, k3
+  distortion_coefficients: [-0.08, 0.05, 0.001, -0.002, 0.0]
 
 depth_model_scale:
-  # TODO: if unet_depthwise_nano_best outputs normalized/relative depth,
-  # record the scale/shift needed to convert its raw output to metric units.
   scale: 1.0
   shift: 0.0
+

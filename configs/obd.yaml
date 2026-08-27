@@ -1,0 +1,9 @@
+obd:
+  auto_detect: true
+  provider_priority:
+    - elm327_bluetooth
+    - socketcan_usb
+    - esp32_twai
+  can_interface: "can0"
+  bluetooth_mac: "00:1D:A5:68:98:8B"
+  poll_interval_ms: 100

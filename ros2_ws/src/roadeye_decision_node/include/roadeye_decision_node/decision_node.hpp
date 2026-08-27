@@ -28,6 +28,8 @@ private:
   float ldw_lane_offset_threshold_m_{0.55f};
   float drowsiness_eye_ratio_threshold_{0.40f};
   float speed_limit_kmh_{80.0f};
+  bool allow_simulated_safety_actuation_{false};
+
 
   // Subscriptions
   rclcpp::Subscription<std_msgs::msg::Float32>::SharedPtr sub_risk_score_;

@@ -1,6 +1,6 @@
 import os
 from launch import LaunchDescription
-from launch_ros.actions import Node
+from launch_ros.actions import Node  # type: ignore
 
 def generate_launch_description():
     rviz_config_path = os.path.join(os.getcwd(), 'simulation', 'roadeye_default.rviz')
